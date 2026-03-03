@@ -1,0 +1,29 @@
+table _Calculations
+	lineageTag: f8eeb117-0bc2-4857-8406-562141476d6a
+
+	measure 'Total Units Sold' = SUM(financials[Units Sold])
+		formatString: 0
+		lineageTag: 43d5d888-73f8-4afa-8650-479f8aea4701
+
+	column Column1
+		dataType: string
+		isHidden
+		lineageTag: 82a8545f-706f-4c0c-9fd9-d9bbc7401805
+		summarizeBy: none
+		sourceColumn: Column1
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	partition _Calculations = m
+		mode: import
+		source =
+				let
+				    Source = Table.FromRows(Json.Document(Binary.Decompress(Binary.FromText("i44FAA==", BinaryEncoding.Base64), Compression.Deflate)), let _t = ((type nullable text) meta [Serialized.Text = true]) in type table [Column1 = _t]),
+				    #"Changed Type" = Table.TransformColumnTypes(Source,{{"Column1", type text}})
+				in
+				    #"Changed Type"
+
+	annotation PBI_ResultType = Table
+

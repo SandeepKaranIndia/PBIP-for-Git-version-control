@@ -1,0 +1,25 @@
+table Calendar
+	lineageTag: 1938bd11-ee06-4d52-8c4b-f7b2142cd220
+
+	column Date
+		formatString: dd/mm/yyyy
+		lineageTag: 0eae406b-2a43-436d-9414-e614f88a6f13
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Date]
+
+		variation Variation
+			isDefault
+			relationship: 60f9906a-d98f-46c6-a70b-1bf3594d2ab0
+			defaultHierarchy: LocalDateTable_4671728b-82db-4fec-86f6-e0ef99b6e5f1.'Date Hierarchy'
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isDateTimeCustom":true}
+
+	partition Calendar = calculated
+		mode: import
+		source = CALENDAR(DATE(2013,01,01),DATE(2014,12,31))
+
+	annotation PBI_Id = 77b73e9a2fa44fb6ac01c67bdae60f72
+

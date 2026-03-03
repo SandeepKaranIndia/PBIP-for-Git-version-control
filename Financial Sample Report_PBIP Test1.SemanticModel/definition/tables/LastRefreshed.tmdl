@@ -1,0 +1,27 @@
+table LastRefreshed
+	lineageTag: 25205d95-b681-4ad7-b541-f189f6d7a91f
+
+	column 'Refresh DateTime'
+		dataType: string
+		lineageTag: 4a0447db-06fe-44bb-a288-44ca38ce2792
+		summarizeBy: none
+		sourceColumn: Refresh DateTime
+
+		annotation SummarizationSetBy = Automatic
+
+	partition LastRefreshed = m
+		mode: import
+		source =
+				let
+				    RefreshDateTime = DateTime.LocalNow(),
+				    OutputTable = #table(
+				        {"Refresh DateTime"},
+				        {{RefreshDateTime}}
+				    )
+				in
+				    OutputTable
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+

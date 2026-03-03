@@ -1,0 +1,9 @@
+relationship 18c9c2ef-988b-e56e-0b1c-f04fb239802d
+	fromColumn: financials.Date
+	toColumn: Calendar.Date
+
+relationship 60f9906a-d98f-46c6-a70b-1bf3594d2ab0
+	joinOnDateBehavior: datePartOnly
+	fromColumn: Calendar.Date
+	toColumn: LocalDateTable_4671728b-82db-4fec-86f6-e0ef99b6e5f1.Date
+

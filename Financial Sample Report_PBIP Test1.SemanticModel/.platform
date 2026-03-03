@@ -1,0 +1,11 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/gitIntegration/platformProperties/2.0.0/schema.json",
+  "metadata": {
+    "type": "SemanticModel",
+    "displayName": "Financial Sample Report_PBIP Test1"
+  },
+  "config": {
+    "version": "2.0",
+    "logicalId": "94adbf5c-4159-401d-8271-f54b42fc16cc"
+  }
+}
