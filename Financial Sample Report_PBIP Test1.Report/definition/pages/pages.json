@@ -1,7 +1,8 @@
 {
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/pagesMetadata/1.0.0/schema.json",
   "pageOrder": [
-    "ReportSection"
+    "ReportSection",
+    "b93f1562b50230060e01"
   ],
-  "activePageName": "ReportSection"
+  "activePageName": "b93f1562b50230060e01"
 }
